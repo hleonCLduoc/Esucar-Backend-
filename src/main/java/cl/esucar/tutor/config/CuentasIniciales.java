@@ -18,7 +18,7 @@ public class CuentasIniciales implements ApplicationRunner {
     private final BCryptPasswordEncoder encoder;
     private final String password;
     public CuentasIniciales(UsuarioRepository u,PerfilProfesorRepository p,ProfesorService t,
-        BCryptPasswordEncoder e,@Value("${ESUCAR_INITIAL_PASSWORD:}") String clave) {
+        BCryptPasswordEncoder e,@Value("${ESUCAR_INITIAL_PASSWORD:esucar2026}") String clave) {
         usuarios=u;perfiles=p;temas=t;encoder=e;password=clave;
     }
     private Usuario cuenta(String nombre,String correo,Rol rol) {
