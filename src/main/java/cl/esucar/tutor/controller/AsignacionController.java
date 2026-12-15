@@ -18,6 +18,14 @@ public class AsignacionController {
     private final AuthService authService;
     private final AsignacionService asignacionService;
 
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public java.util.Map<String,String> diagnostico(Exception e) {
+        Throwable causa=e;
+        while(causa.getCause()!=null) causa=causa.getCause();
+        return java.util.Map.of("error",causa.getClass().getSimpleName(),"mensaje",String.valueOf(causa.getMessage()));
+    }
+
     public AsignacionController(AuthService authService, AsignacionService asignacionService) {
         this.authService = authService;
         this.asignacionService = asignacionService;
