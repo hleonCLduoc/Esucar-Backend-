@@ -27,7 +27,6 @@ public class AsignacionService {
         this.profesorService = profesorService;
     }
 
-    @Transactional
     public AsignacionResponse aceptar(UsuarioResponse sesion, AsignacionRequest solicitud) {
         Usuario alumno = usuarios.buscarParaActualizar(sesion.getId())
                 .orElseThrow(() -> error(HttpStatus.UNAUTHORIZED, "La cuenta no estÃ¡ disponible"));
