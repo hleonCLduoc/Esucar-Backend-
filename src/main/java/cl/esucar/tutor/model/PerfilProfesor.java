@@ -62,6 +62,10 @@ public class PerfilProfesor {
         );
     }
 
+    public boolean puedeSerTitular() { return usuario.getRol() == Rol.PROFESOR; }
+
+    public void liberarCupo() { cuposDisponibles++; }
+
     public void reservarCupo() {
         if (cuposDisponibles <= 0) {
             throw new IllegalStateException("El profesor no tiene cupos disponibles");

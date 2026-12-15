@@ -62,6 +62,8 @@ public class Usuario {
         this.correo = correo;
     }
 
+    public void cambiarRol(Rol nuevo) { this.rol = nuevo; }
+
     public void cambiarPasswordHash(String hash) {
         this.password = hash;
     }

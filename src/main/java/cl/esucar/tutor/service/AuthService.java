@@ -80,7 +80,7 @@ public class AuthService {
         UsuarioResponse sesion = obtenerUsuario(autorizacion);
         Usuario usuario = usuarioBloqueado(sesion.getId());
         String correo = datos.correo() == null ? usuario.getCorreo() : normalizar(datos.correo());
-        if (rolDelCorreo(correo) != usuario.getRol()) {
+        if ((rolDelCorreo(correo) == Rol.ESTUDIANTE) != (usuario.getRol() == Rol.ESTUDIANTE)) {
             throw error(HttpStatus.BAD_REQUEST, "No puedes cambiar de rol al editar el correo");
         }
         boolean cambiaCorreo = !correo.equals(usuario.getCorreo());

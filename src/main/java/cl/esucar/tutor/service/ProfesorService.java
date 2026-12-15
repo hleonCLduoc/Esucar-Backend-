@@ -47,6 +47,7 @@ public class ProfesorService {
     @Transactional(readOnly = true)
     public List<Profesor> obtenerProfesores() {
         return perfilProfesorRepository.findAll().stream()
+                .filter(PerfilProfesor::puedeSerTitular)
                 .map(PerfilProfesor::comoRespuesta)
                 .toList();
     }
@@ -73,10 +74,6 @@ public class ProfesorService {
         List<Coincidencia> resultados = new ArrayList<>();
 
         for (Profesor profesor : obtenerProfesores()) {
-
-            if (profesor.getCuposDisponibles() <= 0) {
-                continue;
-            }
 
             if (excluidos.contains(profesor.getId())) {
                 continue;
@@ -116,7 +113,7 @@ public class ProfesorService {
         resultados.sort(
                 Comparator.comparingInt(
                         Coincidencia::getPuntaje
-                ).reversed()
+                ).reversed().thenComparing(c -> c.getProfesor().getId())
         );
 
         return resultados;
@@ -130,10 +127,10 @@ public class ProfesorService {
         Usuario cuenta = usuarioRepository.buscarParaActualizar(usuario.getId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED,
-                        "La cuenta no está disponible"
+                        "La cuenta no estÃ¡ disponible"
                 ));
 
-        if (cuenta.getRol() != Rol.PROFESOR) {
+        if (!cuenta.getRol().esDocente()) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Solo los profesores pueden configurar este perfil"

@@ -23,7 +23,7 @@ class AsignacionServiceTests {
             1L, "Alumno", "alumno@alumno.esucar.cl", Rol.ESTUDIANTE);
 
     @Test
-    void aceptaYDescuentaUnSoloCupo() {
+    void aceptaSinConsumirCupos() {
         var profesor = preparar(1);
         when(asignaciones.save(any(Asignacion.class)))
                 .thenAnswer(invocacion -> invocacion.getArgument(0));
@@ -32,7 +32,7 @@ class AsignacionServiceTests {
 
         assertEquals(1L, respuesta.alumnoId());
         assertEquals(2L, respuesta.profesorId());
-        assertEquals(0, profesor.comoRespuesta().getCuposDisponibles());
+        assertEquals(1, profesor.comoRespuesta().getCuposDisponibles());
         verify(asignaciones).save(any(Asignacion.class));
     }
 
@@ -50,12 +50,11 @@ class AsignacionServiceTests {
     }
 
     @Test
-    void rechazaProfesorSinCupos() {
+    void permiteAsignarSinLimiteDeCupos() {
         preparar(0);
-        var error = assertThrows(ResponseStatusException.class,
-                () -> servicio.aceptar(sesion, solicitud()));
-        assertEquals(409, error.getStatusCode().value());
-        verify(asignaciones, never()).save(any());
+        when(asignaciones.save(any(Asignacion.class))).thenAnswer(i -> i.getArgument(0));
+        assertEquals(2L, servicio.aceptar(sesion, solicitud()).profesorId());
+        verify(asignaciones).save(any(Asignacion.class));
     }
 
     @Test
@@ -86,7 +85,7 @@ class AsignacionServiceTests {
         when(usuarios.buscarParaActualizar(1L))
                 .thenReturn(Optional.of(alumno));
         var profesor = new PerfilProfesor(cuenta(2L, Rol.PROFESOR),
-                "Legislación", "Violencia intrafamiliar", "Seguridad comunitaria", cupos);
+                "Violencia intrafamiliar", "Seguridad comunitaria", "Investigación policial", cupos);
         when(profesores.buscarParaActualizar(2L)).thenReturn(Optional.of(profesor));
         return profesor;
     }
@@ -102,7 +101,7 @@ class AsignacionServiceTests {
     private AsignacionRequest solicitud() {
         var solicitud = new AsignacionRequest();
         solicitud.setProfesorId(2L);
-        solicitud.setTema("Legislación");
+        solicitud.setTema("Violencia intrafamiliar");
         return solicitud;
     }
 }

@@ -30,24 +30,21 @@ public class AsignacionService {
     @Transactional
     public AsignacionResponse aceptar(UsuarioResponse sesion, AsignacionRequest solicitud) {
         Usuario alumno = usuarios.buscarParaActualizar(sesion.getId())
-                .orElseThrow(() -> error(HttpStatus.UNAUTHORIZED, "La cuenta no está disponible"));
+                .orElseThrow(() -> error(HttpStatus.UNAUTHORIZED, "La cuenta no estÃ¡ disponible"));
         exigirEstudiante(alumno.getRol());
 
         if (asignaciones.existsById(alumno.getId())) {
             throw error(HttpStatus.CONFLICT, "Ya tienes un profesor asignado");
         }
         if (!profesorService.esTemaValido(solicitud.getTema())) {
-            throw error(HttpStatus.BAD_REQUEST, "Selecciona un tema válido de /api/temas");
+            throw error(HttpStatus.BAD_REQUEST, "Selecciona un tema vÃ¡lido de /api/temas");
         }
 
         PerfilProfesor profesor = profesores.buscarParaActualizar(solicitud.getProfesorId())
                 .orElseThrow(() -> error(HttpStatus.NOT_FOUND, "El profesor no existe"));
-        if (profesor.comoRespuesta().getCuposDisponibles() <= 0) {
-            throw error(HttpStatus.CONFLICT, "El profesor ya no tiene cupos disponibles");
-        }
+        if (!profesor.puedeSerTitular()) { throw error(HttpStatus.BAD_REQUEST, "Selecciona un profesor de asignatura"); }
 
-        // La asignación y el descuento se confirman juntos o se revierten juntos.
-        profesor.reservarCupo();
+        // Los cupos ya no limitan la asignación; el coordinador solo consulta totales.
         Asignacion asignacion = new Asignacion(alumno, profesor, solicitud.getTema().trim());
         return asignaciones.save(asignacion).comoRespuesta();
     }
@@ -56,13 +53,13 @@ public class AsignacionService {
     public AsignacionResponse consultar(UsuarioResponse sesion) {
         exigirEstudiante(sesion.getRol());
         return asignaciones.findById(sesion.getId())
-                .orElseThrow(() -> error(HttpStatus.NOT_FOUND, "Todavía no tienes profesor asignado"))
+                .orElseThrow(() -> error(HttpStatus.NOT_FOUND, "TodavÃ­a no tienes profesor asignado"))
                 .comoRespuesta();
     }
 
     private void exigirEstudiante(Rol rol) {
         if (rol != Rol.ESTUDIANTE) {
-            throw error(HttpStatus.FORBIDDEN, "Esta operación es solo para estudiantes");
+            throw error(HttpStatus.FORBIDDEN, "Esta operaciÃ³n es solo para estudiantes");
         }
     }
 

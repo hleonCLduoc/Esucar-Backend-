@@ -79,9 +79,9 @@ class ProfesorServiceTests {
 
     private PerfilProfesorRequest perfil() {
         var perfil = new PerfilProfesorRequest();
-        perfil.setEspecialidadPrincipal("Legislación");
-        perfil.setEspecialidadSecundaria("Violencia intrafamiliar");
-        perfil.setEspecialidadTerciaria("Seguridad comunitaria");
+        perfil.setEspecialidadPrincipal("Violencia intrafamiliar");
+        perfil.setEspecialidadSecundaria("Seguridad comunitaria");
+        perfil.setEspecialidadTerciaria("Investigación policial");
         perfil.setCuposDisponibles(3);
         return perfil;
     }

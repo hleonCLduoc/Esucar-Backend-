@@ -22,6 +22,12 @@ public class Asignacion {
     @Column(nullable = false, length = 100)
     private String tema;
 
+    @Column(name = "ayudante_id")
+    private Long ayudanteId;
+    public Long getAyudanteId() { return ayudanteId; }
+    public Long getProfesorId() { return profesor.comoRespuesta().getId(); }
+    public void establecerAyudante(Long id) { ayudanteId = id; }
+    public void reasignar(PerfilProfesor nuevo) { this.profesor = nuevo; }
     protected Asignacion() { }
 
     public Asignacion(Usuario alumno, PerfilProfesor profesor, String tema) {

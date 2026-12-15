@@ -10,7 +10,11 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/asignaciones")
+@org.springframework.transaction.annotation.Transactional
 public class AsignacionController {
+    @org.springframework.beans.factory.annotation.Autowired
+    private cl.esucar.tutor.service.AcademicoService academico;
+
     private final AuthService authService;
     private final AsignacionService asignacionService;
 
@@ -24,7 +28,9 @@ public class AsignacionController {
     public AsignacionResponse aceptar(
             @RequestHeader(value = "Authorization", required = false) String autorizacion,
             @Valid @RequestBody AsignacionRequest solicitud) {
-        return asignacionService.aceptar(authService.obtenerUsuario(autorizacion), solicitud);
+        var resultado = asignacionService.aceptar(authService.obtenerUsuario(autorizacion), solicitud);
+        academico.completarAsignacion(resultado.alumnoId());
+        return resultado;
     }
 
     @GetMapping("/mi-profesor")

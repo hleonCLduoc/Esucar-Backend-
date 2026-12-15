@@ -42,7 +42,7 @@ public class PerfilProfesorController{
             UsuarioResponse usuario = authService.obtenerUsuario(
                     autorizacion
             );
-            if (usuario.getRol() != Rol.PROFESOR){
+            if (!usuario.getRol().esDocente()){
                 throw new ResponseStatusException(
                         HttpStatus.FORBIDDEN,
                         "Solo los profesores pueden configurar este perfil"
