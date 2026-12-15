@@ -39,9 +39,4 @@ public class ApiExceptionHandler {
                 "Los datos entran en conflicto con un registro existente", Map.of()));
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ApiError> inesperada(Exception e) {
-        return ResponseEntity.status(500).body(new ApiError(500,
-                "Error interno: " + e.getClass().getSimpleName(), Map.of()));
-    }
 }
