@@ -31,7 +31,6 @@ public class Asignacion {
     protected Asignacion() { }
 
     public Asignacion(Usuario alumno, PerfilProfesor profesor, String tema) {
-        this.alumnoId = alumno.getId();
         this.alumno = alumno;
         this.profesor = profesor;
         this.tema = tema;
