@@ -1,8 +1,20 @@
 # ESUCAR · Tutor API
 
+**Versión 0.3.0 — integración académica**  
+Backend desarrollado por Hugo León y Ana Farmer para DSY1105.
+
 Backend de apoyo a la asignación de profesores guía. Desarrollado por Hugo León y Ana Farmer para DSY1105 con Java 17, Spring Boot 4.2, Spring Data JPA y PostgreSQL en Supabase.
 
-Permite registrar alumnos y profesores, iniciar sesión, editar una cuenta, cambiar o recuperar su contraseña, configurar especialidades/cupos y asignar un profesor a un alumno.
+Permite registrar usuarios, iniciar sesión, editar una cuenta, cambiar o recuperar la contraseña, administrar cuatro roles, recomendar profesores por especialidad, asignar/reasignar docentes, gestionar entregas y revisiones, enviar mensajes y guardar avisos para la aplicación móvil.
+
+## Cambios de la versión 0.3.0
+
+- Roles: estudiante, profesor de asignatura, profesor ayudante y coordinador académico.
+- Especialidades: violencia intrafamiliar, legislación, seguridad comunitaria e investigación policial.
+- Entregas con borrador, envío, revisión, correcciones y aprobación.
+- Mensajes entre coordinación y docentes, avisos persistentes y registro de dispositivos para Firebase Cloud Messaging.
+- Migración [sql/04_examen_academico.sql](sql/04_examen_academico.sql) aplicada en Supabase.
+- Swagger disponible en `/swagger-ui/index.html` y `/v3/api-docs`.
 
 ## Para Ana: qué conectar primero
 
