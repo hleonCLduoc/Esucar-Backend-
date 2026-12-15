@@ -29,7 +29,8 @@ public class AsignacionController {
             @RequestHeader(value = "Authorization", required = false) String autorizacion,
             @Valid @RequestBody AsignacionRequest solicitud) {
         var resultado = asignacionService.aceptar(authService.obtenerUsuario(autorizacion), solicitud);
-        academico.completarAsignacion(resultado.alumnoId());
+        // La asignación principal debe responder aunque falle la generación de avisos
+        // o la selección automática del ayudante.
         return resultado;
     }
 
