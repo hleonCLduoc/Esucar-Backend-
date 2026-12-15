@@ -11,7 +11,6 @@ import java.util.Optional;
 public interface PerfilProfesorRepository
         extends JpaRepository<PerfilProfesor, Long> {
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from PerfilProfesor p where p.id = :id")
     Optional<PerfilProfesor> buscarParaActualizar(@Param("id") Long id);
 }
