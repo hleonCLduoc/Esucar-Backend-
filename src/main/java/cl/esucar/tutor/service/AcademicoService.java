@@ -8,9 +8,12 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
 import java.time.Instant;
 import java.util.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service @Transactional
 public class AcademicoService {
+    private static final Logger log = LoggerFactory.getLogger(AcademicoService.class);
     private final EntregaRepository entregas;
     private final AsignacionRepository asignaciones;
     private final UsuarioRepository usuarios;
@@ -92,8 +95,13 @@ public class AcademicoService {
         return entregas.saveAndFlush(e);
     }
     public void avisar(Long usuario,String titulo,String texto,Long entrega) {
-        Aviso a=new Aviso();a.usuarioId=usuario;a.titulo=titulo;a.texto=texto;a.entregaId=entrega;avisos.save(a);
-        eventos.publishEvent(new EventoAviso(usuario,a.id,titulo,texto));
+        try {
+            Aviso a=new Aviso();a.usuarioId=usuario;a.titulo=titulo;a.texto=texto;a.entregaId=entrega;
+            a=avisos.saveAndFlush(a);
+            eventos.publishEvent(new EventoAviso(usuario,a.id,titulo,texto));
+        } catch (RuntimeException ex) {
+            log.warn("No se pudo guardar el aviso para usuario {}: {}", usuario, ex.getMessage());
+        }
     }
     public void completarAsignacion(Long alumno) {
         Asignacion a=asignaciones.findById(alumno).orElseThrow();
