@@ -9,9 +9,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
 @Service
 public class AsignacionService {
+    @PersistenceContext
+    private EntityManager entityManager;
     private final UsuarioRepository usuarios;
     private final PerfilProfesorRepository profesores;
     private final AsignacionRepository asignaciones;
@@ -47,7 +51,12 @@ public class AsignacionService {
         // Los cupos ya no limitan la asignación; el coordinador solo consulta totales.
         Asignacion asignacion = new Asignacion(alumno, profesor, solicitud.getTema().trim());
         try {
-            asignaciones.save(asignacion);
+            if (entityManager != null) {
+                entityManager.persist(asignacion);
+                entityManager.flush();
+            } else {
+                asignaciones.save(asignacion);
+            }
             Profesor datos = profesor.comoRespuesta();
             return new AsignacionResponse(alumno.getId(), datos.getId(), datos.getNombre(), solicitud.getTema().trim());
         } catch (RuntimeException ex) {
