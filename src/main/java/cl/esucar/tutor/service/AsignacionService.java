@@ -47,7 +47,7 @@ public class AsignacionService {
         // Los cupos ya no limitan la asignación; el coordinador solo consulta totales.
         Asignacion asignacion = new Asignacion(alumno, profesor, solicitud.getTema().trim());
         try {
-            asignaciones.saveAndFlush(asignacion);
+            asignaciones.save(asignacion);
             Profesor datos = profesor.comoRespuesta();
             return new AsignacionResponse(alumno.getId(), datos.getId(), datos.getNombre(), solicitud.getTema().trim());
         } catch (RuntimeException ex) {
