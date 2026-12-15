@@ -27,6 +27,7 @@ public class AsignacionService {
         this.profesorService = profesorService;
     }
 
+    @Transactional
     public AsignacionResponse aceptar(UsuarioResponse sesion, AsignacionRequest solicitud) {
         Usuario alumno = usuarios.buscarParaActualizar(sesion.getId())
                 .orElseThrow(() -> error(HttpStatus.UNAUTHORIZED, "La cuenta no estÃ¡ disponible"));
@@ -46,7 +47,9 @@ public class AsignacionService {
         // Los cupos ya no limitan la asignación; el coordinador solo consulta totales.
         Asignacion asignacion = new Asignacion(alumno, profesor, solicitud.getTema().trim());
         try {
-            return asignaciones.saveAndFlush(asignacion).comoRespuesta();
+            asignaciones.saveAndFlush(asignacion);
+            Profesor datos = profesor.comoRespuesta();
+            return new AsignacionResponse(alumno.getId(), datos.getId(), datos.getNombre(), solicitud.getTema().trim());
         } catch (RuntimeException ex) {
             Throwable causa = ex;
             while (causa.getCause() != null) causa = causa.getCause();
