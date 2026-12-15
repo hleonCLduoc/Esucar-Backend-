@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/asignaciones")
-@org.springframework.transaction.annotation.Transactional
 public class AsignacionController {
     @org.springframework.beans.factory.annotation.Autowired
     private cl.esucar.tutor.service.AcademicoService academico;
