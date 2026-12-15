@@ -4,13 +4,12 @@ import cl.esucar.tutor.repository.*;
 import cl.esucar.tutor.service.ProfesorService;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-@Component @ConditionalOnProperty(name="app.cuentas-iniciales",havingValue="true")
+@Component
 public class CuentasIniciales implements ApplicationRunner {
     private final UsuarioRepository usuarios;
     private final PerfilProfesorRepository perfiles;
