@@ -106,3 +106,5 @@ Se generó en Android Studio con **Build → Generate Signed App Bundle or APK �
 - **Hugo León (`hleonCLduoc`)**: backend Spring Boot, base de datos Supabase, roles, recuperación de contraseña, entregas, despliegue en Railway y pruebas del backend. Rama `master`.
 
 Planificación de tareas en Trello. El historial de commits por persona se ve en GitHub, en la pestaña **Commits** de cada rama.
+
+Tablero Trello: https://trello.com/b/FyC3YLBo/esucar-tutor-virtual
