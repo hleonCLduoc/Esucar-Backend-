@@ -80,8 +80,8 @@ public class AcademicoService {
         if(e.contenido.trim().length()<20 || e.archivo==null) throw invalido("Completa el contenido y adjunta el documento antes de enviar");
         Asignacion a=asignaciones.findById(u.getId()).orElseThrow(()->invalido("Primero elige un profesor"));
         e.estado="ENVIADO";e.actualizadoEn=Instant.now();
-        avisar(a.getProfesorId(),"Nueva entrega para revisar","Tienes un trabajo pendiente de revisiÃ³n",e.id);
-        if(a.getAyudanteId()!=null) avisar(a.getAyudanteId(),"Nueva entrega para revisar","Tienes un trabajo pendiente de revisiÃ³n",e.id);
+        avisar(a.getProfesorId(),"Nueva entrega para revisar","Tienes un trabajo pendiente de revisión",e.id);
+        if(a.getAyudanteId()!=null) avisar(a.getAyudanteId(),"Nueva entrega para revisar","Tienes un trabajo pendiente de revisión",e.id);
         return entregas.saveAndFlush(e);
     }
     public Entrega revisar(UsuarioResponse u,Long id,String comentario,Double nota,boolean aprobar) {
@@ -91,7 +91,7 @@ public class AcademicoService {
         if(aprobar) exigir(u.getId().equals(a.getProfesorId()),"El ayudante puede observar, pero solo el profesor de asignatura aprueba");
         if(aprobar && nota==null) throw invalido("Ingresa una nota de 1 a 7");
         e.estado=aprobar?"REVISADO":"CORREGIR";e.correcciones=comentario;e.nota=nota;e.revisorId=u.getId();e.actualizadoEn=Instant.now();
-        avisar(e.alumnoId,"Tu trabajo fue revisado",aprobar?"Tu profesor registrÃ³ la evaluaciÃ³n":"Hay correcciones que debes revisar",e.id);
+        avisar(e.alumnoId,"Tu trabajo fue revisado",aprobar?"Tu profesor registró la evaluación":"Hay correcciones que debes revisar",e.id);
         return entregas.saveAndFlush(e);
     }
     public void avisar(Long usuario,String titulo,String texto,Long entrega) {
@@ -111,7 +111,7 @@ public class AcademicoService {
                 .sorted(Comparator.comparing(Profesor::getId)).findFirst().ifPresent(p->a.establecerAyudante(p.getId()));
         }
         avisar(a.getProfesorId(),"Nuevo alumno asignado","Un estudiante se ha incorporado a tu especialidad",null);
-        if(a.getAyudanteId()!=null) avisar(a.getAyudanteId(),"Nuevo alumno para apoyar","Se te asignÃ³ como profesor ayudante por tu especialidad secundaria",null);
+        if(a.getAyudanteId()!=null) avisar(a.getAyudanteId(),"Nuevo alumno para apoyar","Se te asignó como profesor ayudante por tu especialidad secundaria",null);
     }
     public List<Map<String,Object>> asignaciones(UsuarioResponse u) {
         return asignaciones.findAll().stream().filter(a->puedeVer(u,a.comoRespuesta().alumnoId())).map(a->{
