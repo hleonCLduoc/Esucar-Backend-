@@ -5,7 +5,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
 
-    private const val URL_BASE = "http://10.0.2.2:8080/"
+    private const val URL_BASE = "https://esucar-tutor-api-production.up.railway.app/"
 
     val api: ApiService by lazy {
         Retrofit.Builder()
